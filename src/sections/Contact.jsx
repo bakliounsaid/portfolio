@@ -30,11 +30,11 @@ function FieldError({ id, message }) {
   )
 }
 
-export default function Contact({ data }) {
+export default function Contact() {
   const { t } = useLanguage()
   const labels = t.contact || {}
   const f = t.footer || {}
-  const c = data || profile.contact || {}
+  const c = profile.contact
   const [email, setEmail] = useState('')
   const [subject, setSubject] = useState('')
   const [message, setMessage] = useState('')
@@ -117,7 +117,6 @@ export default function Contact({ data }) {
 
   const channels = [
     { icon: 'mail', label: f.email || 'E-mail', value: c.email, href: `mailto:${c.email}` },
-    { icon: 'phone', label: f.phone || 'Téléphone', value: c.phone, href: `tel:${c.phone}` },
     { icon: 'linkedin', label: f.linkedin || 'LinkedIn', value: strip(c.linkedin), href: c.linkedin, external: true },
     { icon: 'github', label: f.github || 'GitHub', value: strip(c.github), href: c.github, external: true },
   ]

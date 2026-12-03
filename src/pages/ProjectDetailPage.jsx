@@ -55,10 +55,9 @@ export default function ProjectDetailPage() {
     )
   }
 
-  const images = project.images || [project.image]
-  const [main, ...gallery] = images
-  const title = pt?.title || project.title
-  const description = pt?.fullDescription || project.fullDescription || project.description
+  const [main, ...gallery] = project.images
+  const title = pt.title
+  const description = pt.fullDescription
   const techs = project.technologies || []
   const index = profile.projects.indexOf(project) + 1
 
@@ -96,7 +95,7 @@ export default function ProjectDetailPage() {
 
         {/* Image principale */}
         <Reveal delay={160} className="mt-12">
-          <Frame src={assetUrl(main)} alt={`${project.title} 1`} eager />
+          <Frame src={assetUrl(main)} alt={`${title} 1`} eager />
         </Reveal>
 
         {/* Description */}
@@ -109,7 +108,7 @@ export default function ProjectDetailPage() {
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             {gallery.map((src, i) => (
               <Reveal key={src} delay={i * 100}>
-                <Frame src={assetUrl(src)} alt={`${project.title} ${i + 2}`} />
+                <Frame src={assetUrl(src)} alt={`${title} ${i + 2}`} />
               </Reveal>
             ))}
           </div>

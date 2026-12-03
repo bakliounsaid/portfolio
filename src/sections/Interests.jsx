@@ -1,5 +1,5 @@
 /**
- * Centres d'intérêt – Enseignement & Math, Créer de l'espoir, Animation / présentation / prise de parole.
+ * Centres d'intérêt – Enseignement & Math, Animation / présentation / prise de parole.
  */
 
 import Section from '../components/Section'
@@ -7,14 +7,13 @@ import Card from '../components/Card'
 import Reveal from '../components/Reveal'
 import Icon from '../components/Icon'
 import { useLanguage } from '../context/LanguageContext'
-import profile from '../data/profile'
 
 // Icône par position (même ordre dans les deux langues)
-const ICONS = ['sigma', 'heart', 'presentation']
+const ICONS = ['sigma', 'presentation']
 
 export default function Interests() {
   const { t } = useLanguage()
-  const entries = t.interests?.entries || profile.interests
+  const entries = t.interests.entries
 
   return (
     <Section id="interests" index="06" title={t.interests?.title || "Centres d'intérêt"}>

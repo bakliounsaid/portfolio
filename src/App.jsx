@@ -21,7 +21,6 @@ import Interests from './sections/Interests'
 import Contact from './sections/Contact'
 
 import ProjectDetailPage from './pages/ProjectDetailPage'
-import profile from './data/profile'
 
 // Au changement de page : haut de page, ou section ciblée (« /#projects »).
 // Les ancres sur la même page sont laissées au navigateur (défilement doux).
@@ -64,13 +63,13 @@ export default function App() {
             element={
               <>
                 <Hero />
-                <About data={profile} />
-                <Projects data={profile.projects} />
-                <Skills data={profile.skills} />
-                <Education data={profile.education} />
-                <Experience data={profile.experience} />
-                <Interests data={profile.interests} />
-                <Contact data={profile.contact} />
+                <About />
+                <Projects />
+                <Skills />
+                <Education />
+                <Experience />
+                <Interests />
+                <Contact />
               </>
             }
           />

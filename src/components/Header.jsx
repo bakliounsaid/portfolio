@@ -142,13 +142,13 @@ export default function Header() {
             isHome={isHome}
             id="hero"
             className="group flex items-center gap-2.5 rounded-full pr-2"
-            aria-label={`${profile.hero.name} – ${nav.home}`}
+            aria-label={`${profile.name} – ${nav.home}`}
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand font-display text-sm font-bold text-white shadow-[0_6px_20px_-8px_rgb(var(--g2)/0.9)]">
               BE
             </span>
             <span className="hidden font-display text-sm font-semibold tracking-tight text-fg sm:block lg:hidden 2xl:block">
-              {profile.hero.name}
+              {profile.name}
             </span>
           </NavLink>
 

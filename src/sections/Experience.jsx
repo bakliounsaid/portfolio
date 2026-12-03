@@ -1,16 +1,16 @@
 /**
  * Expériences professionnelles, en frise chronologique (l'entrée la plus récente a le point lumineux).
+ * Chaque entrée : un paragraphe rédigé (description) + la stack technique.
  */
 
 import Section from '../components/Section'
 import Timeline from '../components/Timeline'
 import Icon from '../components/Icon'
 import { useLanguage } from '../context/LanguageContext'
-import profile from '../data/profile'
 
 export default function Experience() {
-  const { t } = useLanguage()
-  const entries = t.experience?.entries || profile.experience
+  const { t, lang } = useLanguage()
+  const entries = t.experience.entries
 
   return (
     <Section id="experience" index="05" title={t.experience?.title || 'Expérience'}>
@@ -31,14 +31,12 @@ export default function Experience() {
               <p className="mt-1 text-sm font-medium text-accent">
                 {e.company} <span className="text-subtle">· {e.location}</span>
               </p>
-              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
-                {(e.points || []).map((p, j) => (
-                  <li key={j} className="flex gap-3">
-                    <span className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-brand" aria-hidden />
-                    <span>{p}</span>
-                  </li>
-                ))}
-              </ul>
+              {e.description && <p className="mt-4 text-sm leading-relaxed text-muted">{e.description}</p>}
+              {e.stack && (
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  <span className="font-medium text-fg">{lang === 'fr' ? 'Stack :' : 'Stack:'}</span> {e.stack}
+                </p>
+              )}
             </div>
           </div>
         )}

@@ -7,6 +7,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useLanguage } from '../context/LanguageContext'
 import profile from '../data/profile'
 import { AVATAR } from '../constants'
+import { allSkills as listSkills } from '../data/translations'
 import Icon from './Icon'
 
 // Minuscules + suppression des accents : « Compétences » → « competences ».
@@ -44,22 +45,14 @@ export default function ChatWidget() {
     { key: 'contact', label: c.intents?.contact, query: 'contact' },
   ].filter((i) => i.label)
 
-  // Données dans la langue courante (fallback : profile.js)
-  const experience = t.experience?.entries || profile.experience
-  const education = t.education?.entries || profile.education || []
-  const interests = t.interests?.entries || profile.interests || []
-  const sk = t.skills || {}
-  const allSkills = [
-    ...(sk.backendItems || profile.skills?.backend || []),
-    ...(sk.frontendItems || profile.skills?.frontend || []),
-    ...(sk.databasesItems || profile.skills?.databases || []),
-    ...(sk.toolsItems || profile.skills?.tools || []),
-    ...(sk.aiItems || profile.skills?.ai || []),
-  ]
+  // Données dans la langue courante
+  const experience = t.experience.entries
+  const education = t.education.entries
+  const interests = t.interests.entries
+  const allSkills = listSkills(t.skills)
   const projectText = (p, full = false) => {
-    const pt = t.projects?.[p.id] || {}
-    const desc = full ? (pt.fullDescription || p.fullDescription || pt.description || p.description) : (pt.description || p.description)
-    return `${pt.title || p.title} : ${desc}`
+    const pt = t.projects[p.id]
+    return `${pt.title} : ${full ? pt.fullDescription : pt.description}`
   }
 
   const matchReply = (text, ctx = {}) => {
@@ -86,8 +79,7 @@ export default function ChatWidget() {
       if (isProjectsTopic) return { reply: c.whichProject || '', topic: 'projects' }
       if (topic === 'experience') {
         const e = experience[0]
-        const extra = (e?.points || [])[1] || (e?.points || [])[0] || ''
-        const more = e ? `${e.title} @ ${e.company} — ${extra}` : ''
+        const more = e ? `${e.title} @ ${e.company} — ${e.description || ''}` : ''
         return { reply: more + (more ? '. ' : '') + (c.alsoAsk || ''), topic: 'experience' }
       }
       if (topic === 'skills') return { reply: allSkills.join(', '), topic: 'skills' }
@@ -103,7 +95,7 @@ export default function ChatWidget() {
 
     // Expérience
     if (/\b(exp|experiences?|xp|travail|work|jobs?|emplois?|fb|fb-technologies|autoentrepreneur|freelance|cdta|college|parcours|background|career|carriere)\b/.test(lower)) {
-      const txt = experience.map((e) => `${e.title} @ ${e.company} (${e.period}) — ${(e.points || [])[0] || ''}`).join(' | ')
+      const txt = experience.map((e) => `${e.title} @ ${e.company} (${e.period})`).join(' | ')
       return { reply: txt, topic: 'experience' }
     }
 
@@ -112,16 +104,15 @@ export default function ChatWidget() {
       return { reply: education.map((e) => `${e.title} – ${e.school} (${e.period})`).join('. '), topic: 'education' }
 
     // Contact (cas précis d'abord)
-    if (/\b(tel|phone|telephone|numero|number)\b/.test(lower)) return { reply: profile.contact.phone, topic: 'contact' }
     if (/\b(linkedin|linked)\b/.test(lower)) return { reply: profile.contact.linkedin, topic: 'contact' }
     if (/\b(github|git\s*hub)\b/.test(lower)) return { reply: profile.contact.github, topic: 'contact' }
     if (/\b(cv|resume|curriculum)\b/.test(lower)) return { reply: profile.contact.cv, topic: 'contact' }
     if (/\b(contacts?|contacter|joindre|reach|e-?mails?|mail|courriel|ecrire)\b/.test(lower))
-      return { reply: `${profile.contact.email} | ${profile.contact.phone}`, topic: 'contact' }
+      return { reply: `${profile.contact.email} | ${profile.contact.linkedin}`, topic: 'contact' }
 
     // Langues
     if (/\b(langues?|languages?|parles?|speak)\b/.test(lower))
-      return { reply: c.languages || (profile.languages || []).join(', '), topic: 'languages' }
+      return { reply: c.languages, topic: 'languages' }
 
     // Centres d'intérêt
     if (/\b(interets?|interests?|passions?|loisirs?|hobbies|hobby)\b/.test(lower))
@@ -133,10 +124,10 @@ export default function ChatWidget() {
 
     // Qui / présentation (en dernier : « qui » apparaît dans beaucoup de phrases)
     if (/\b(qui|who|nom|name|presente|introduce|about\s*you|a\s*propos\s*de\s*(toi|vous))\b/.test(lower))
-      return { reply: `${profile.hero.name}. ${t.hero?.tagline || profile.hero.tagline} ${profile.contact.email}`, topic: 'who' }
+      return { reply: `${profile.name}. ${t.hero.tagline} ${profile.contact.email}`, topic: 'who' }
 
     // Fallback
-    return { reply: (c.fallback || profile.hero.tagline) + ' ' + (c.suggestPrompt || ''), topic: 'fallback' }
+    return { reply: `${c.fallback} ${c.suggestPrompt}`, topic: 'fallback' }
   }
 
   const getFollowUps = (topic) => {
@@ -197,7 +188,7 @@ export default function ChatWidget() {
         <div
           id="chat-panel"
           role="dialog"
-          aria-label={profile.hero.name}
+          aria-label={profile.name}
           className="chat-float fixed inset-x-3 bottom-24 z-50 flex flex-col overflow-hidden rounded-3xl border border-line bg-surface/95 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.6)] backdrop-blur-xl sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[380px]"
         >
           {/* En-tête avec ta photo */}
@@ -208,7 +199,7 @@ export default function ChatWidget() {
               <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-surface bg-emerald-500" aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-display font-semibold text-fg">{profile.hero.name}</p>
+              <p className="truncate font-display font-semibold text-fg">{profile.name}</p>
               <p className="truncate text-xs text-subtle">{c.welcome || 'How can I help you?'}</p>
             </div>
             <button

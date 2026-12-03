@@ -2,6 +2,12 @@
  * Traductions FR / EN pour le portfolio.
  */
 
+// Catégories de compétences, dans l'ordre d'affichage (libellé : skills[key], liste : skills[key + 'Items'])
+export const SKILL_KEYS = ['backend', 'frontend', 'databases', 'tools', 'ai', 'management']
+
+// Toutes les compétences d'une langue, sans doublon (Python et FastAPI figurent dans deux catégories)
+export const allSkills = (sk = {}) => [...new Set(SKILL_KEYS.flatMap((k) => sk[k + 'Items'] || []))]
+
 export const translations = {
   fr: {
     nav: {
@@ -16,16 +22,16 @@ export const translations = {
       cv: 'CV',
     },
     hero: {
-      welcome: 'Bienvenue',
       hello: 'Bonjour, je suis',
-      role: 'Développeur Web',
+      role: 'Ingénieur Tech & IA',
       contactMe: 'Contactez-moi',
-      tagline: 'Je suis développeur web avec une vision mathématique. Je conçois des solutions performantes et évolutives pour vous aider à réduire vos coûts et améliorer vos performances.',
+      tagline: 'Étudiant HETIC Bac+5 et développeur full-stack, je conçois des applications web et des solutions d\'IA qui automatisent les tâches répétitives.',
+      availability: 'En recherche d\'alternance ou stage alterné (2 semaines en entreprise pour 1 semaine à l\'école)',
     },
     about: {
       title: 'À propos',
-      summary: 'Je suis ingénieur logiciel et développeur web avec une vision mathématique et analytique. Je modélise vos problèmes complexes, développe des API et des systèmes évolutifs avec Laravel, PHP et des bases de données optimisées. Si vous cherchez des solutions fiables, performantes et rentables, pensées avec rigueur et optimisation, je peux vous aider à transformer vos défis techniques en avantages compétitifs.',
-      highlight: 'Développeur Web – Vision mathématique',
+      summary: 'Étudiant en 5ème année à HETIC (Expert en Transformation Digitale, Bac+5) et développeur full-stack, je conçois des applications web et des solutions d\'IA qui automatisent les tâches répétitives. Je développe avec Laravel, Java Spring Boot et Python. J\'ai livré 2 plateformes web en équipe chez FB-Technologies, des projets clients en autoentrepreneur et correxia, une application IA de correction de copies. Je cherche une alternance ou un stage alterné (2 semaines en entreprise pour 1 semaine à l\'école).',
+      highlight: 'Ingénieur Tech & IA',
     },
     skills: {
       title: 'Compétences',
@@ -33,20 +39,23 @@ export const translations = {
       frontend: 'Frontend',
       databases: 'Bases de données',
       tools: 'Outils',
-      ai: 'IA & LLMs',
+      ai: 'IA et automatisation',
+      management: 'Gestion de projet',
       backendItems: ['Java', 'Spring Boot', 'Python', 'FastAPI', 'Laravel', 'CodeIgniter', 'PHP', 'API REST'],
-      frontendItems: ['JavaScript', 'Vue.js', 'Livewire'],
-      databasesItems: ['MySQL', 'PostgreSQL', 'SQLite'],
+      frontendItems: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue.js', 'Livewire'],
+      databasesItems: ['SQL', 'MySQL', 'PostgreSQL', 'SQLite'],
       toolsItems: ['Git', 'Docker', 'Déploiement & maintenance', 'Sécurité & performance'],
-      aiItems: ['LLMs', 'Outils d\'IA pour la conception et l\'optimisation'],
+      aiItems: ['LLM', 'API OpenAI', 'Prompt engineering', 'OCR', 'n8n', 'Make', 'Zapier', 'Python', 'FastAPI'],
+      managementItems: ['Pilotage de projet', 'Méthodes Agile', 'Scrum'],
     },
     experience: {
       title: 'Expérience',
       entries: [
-        { title: 'Développeur web', company: 'Autoentrepreneur', period: '2024 – 2025', location: 'Algérie', points: ['Développement d\'applications web en freelance avec une spécialisation Laravel.', 'Réalisation de projets back-end : conception, développement, déploiement.', 'Création d\'API sécurisées et maintenance technique.'] },
-        { title: 'Développeur Back-end', company: 'FB-Technologies', period: '2021 – 2024', location: 'Algérie', points: ['Développement et maintenance d\'applications web pour des clients de FB.', 'Laravel, Livewire, architectures MVC, POO, APIs REST.', 'Gestion de bases de données relationnelles dans un environnement agile.'] },
-        { title: 'Stagiaire Développeur Web', company: 'CDTA', period: '2019', location: 'Algérie', points: ['Développement d\'applications web dynamiques.', 'Interfaces avec Laravel, HTML, CSS, Bootstrap4.', 'Application de visioconférence temps réel multi-utilisateurs (WebRTC, Node.js, CodeIgniter, MySQL, Ajax).'] },
-        { title: 'Enseignant informatique', company: 'Collège', period: '2019', location: 'Algérie', points: ['Enseignement de l\'informatique bureautique au cycle moyen.', 'Initiation Word, Excel, PowerPoint.'] },
+        { title: 'Chef de projet & développeur – Application IA de correction de copies', company: 'Projet HETIC', period: '2026', location: 'France', description: 'J\'ai piloté et développé correxia, une application IA de correction automatique de copies : j\'ai cadré le besoin, choisi l\'OCR et l\'API OpenAI, conçu l\'architecture, puis développé et testé la solution jusqu\'à sa mise en ligne.', stack: 'TypeScript, React, Next.js, OCR, API OpenAI' },
+        { title: 'Développeur web', company: 'Autoentrepreneur', period: '2024 – 2025', location: 'Algérie', description: 'J\'ai livré 2 projets clients de bout en bout, dont chaimarideaux.com, le site d\'une entreprise de montage de rideaux, avec 3 modules : prise de rendez-vous, catalogue et panier, dashboard d\'administration. J\'ai assuré l\'analyse du besoin, le cahier des charges, la conception, le développement, les tests, le déploiement et le suivi client, puis corrigé et amélioré le site en continu.', stack: 'Laravel, Livewire, MySQL, JavaScript' },
+        { title: 'Développeur Back-end', company: 'FB-Technologies', period: '2021 – 2024', location: 'Algérie', description: 'J\'ai participé pendant 3 ans, en équipe et en sprints, au développement de 2 plateformes web : une plateforme de livraison (commandes, suivi des courses en temps réel) et une plateforme VTC (mise en relation chauffeurs-clients, gestion des trajets). J\'ai conçu et optimisé les bases de données, développé des APIs REST et des intégrations tierces, du développement à la maintenance.', stack: 'PHP, Laravel, Livewire, MySQL' },
+        { title: 'Stagiaire Développeur Web', company: 'CDTA', period: '2019', location: 'Algérie', description: 'J\'ai développé des applications web (CodeIgniter, Bootstrap 4) et une application de visioconférence temps réel multi-utilisateurs.', stack: 'WebRTC, Node.js, MySQL, Ajax' },
+        { title: 'Enseignant informatique', company: 'Collège', period: '2019', location: 'Algérie', description: 'J\'ai enseigné l\'informatique bureautique (Word, Excel, PowerPoint) au cycle moyen.' },
       ],
     },
     projects: {
@@ -54,8 +63,8 @@ export const translations = {
       details: 'Détails',
       'correxia': {
         title: 'Correxia',
-        description: 'Plateforme de correction automatique des copies d\'examens pour les matières scientifiques, avec OCR et IA. Python & Next.js.',
-        fullDescription: 'J\'ai développé Correxia, une plateforme assistée par l\'IA pour la correction des copies manuscrites d\'examens en matières scientifiques. Le système utilise l\'OCR pour lire les réponses des élèves, puis les analyse selon le barème du professeur tout en laissant à l\'enseignant la validation et la décision finale. Développée avec un backend Python et un frontend Next.js, la plateforme permet aux professeurs de gagner un temps précieux sur la correction tout en conservant la rigueur pédagogique. Les fonctionnalités clés incluent : l\'upload et le traitement des copies manuscrites via OCR ; l\'analyse automatique selon le barème pour les matières scientifiques ; un workflow de relecture par le professeur avec validation finale ; et une interface moderne et responsive pour les établissements. Ce projet illustre ma capacité à combiner technologies IA/OCR et développement full-stack pour répondre à des enjeux éducatifs concrets.',
+        description: 'Application IA de correction automatique de copies d\'examens, avec OCR et API OpenAI. Projet HETIC, 2026. TypeScript, React, Next.js.',
+        fullDescription: 'J\'ai développé Correxia, une plateforme assistée par l\'IA pour la correction des copies manuscrites d\'examens en matières scientifiques. Le système utilise l\'OCR pour lire les réponses des élèves, puis les analyse selon le barème du professeur tout en laissant à l\'enseignant la validation et la décision finale. Développée avec TypeScript, React et Next.js, avec l\'OCR et l\'API OpenAI, la plateforme permet aux professeurs de gagner un temps précieux sur la correction tout en conservant la rigueur pédagogique. Les fonctionnalités clés incluent : l\'upload et le traitement des copies manuscrites via OCR ; l\'analyse automatique selon le barème pour les matières scientifiques ; un workflow de relecture par le professeur avec validation finale ; et une interface moderne et responsive pour les établissements. Ce projet illustre ma capacité à combiner technologies IA/OCR et développement full-stack pour répondre à des enjeux éducatifs concrets.',
       },
       'nft-landing': {
         title: 'NFT Landing',
@@ -81,8 +90,8 @@ export const translations = {
       title: 'Formation',
       current: 'En cours',
       entries: [
-        { title: 'Programme Grande École – 5e année', school: 'HETIC', period: '2026 – 2027', location: 'France', detail: 'Développement web, architecture logicielle et gestion de projet, en alternance (2 sem. entreprise / 1 sem. formation).', current: true },
-        { title: 'Programme Grande École – 4e année', school: 'HETIC', period: '2025 – 2026', location: 'France', detail: 'Développement web fullstack et projets en équipe.' },
+        { title: 'Expert en Transformation Digitale (Bac+5), 5ème année (Master 2)', school: 'HETIC', period: '2026 – 2027', location: 'France', detail: 'Développement web, architecture logicielle et gestion de projet, en alternance (2 sem. entreprise / 1 sem. formation).', current: true },
+        { title: 'Expert en Transformation Digitale (Bac+5), 4ème année (Master 1)', school: 'HETIC', period: '2025 – 2026', location: 'France', detail: 'Développement web fullstack et projets en équipe.' },
         { title: 'Master en Ingénierie du Logiciel et Traitement de l\'Information', school: 'Université de Boumerdès', period: '2017 – 2019', location: 'Algérie', detail: 'Génie logiciel, conception de systèmes d\'information et traitement de données.' },
         { title: 'Licence en Systèmes d\'Information', school: 'Université de Boumerdès', period: '2015 – 2017', location: 'Algérie', detail: 'Bases de l\'informatique, bases de données et programmation.' },
       ],
@@ -91,7 +100,6 @@ export const translations = {
       title: 'Centres d\'intérêt',
       entries: [
         { label: 'Enseignement & Math', description: 'J\'aime partager mes connaissances et aider les autres à comprendre des notions complexes.' },
-        { label: 'Créer de l\'espoir', description: 'J\'aime motiver et inspirer les gens à atteindre leurs objectifs.' },
         { label: 'Animation, présentation & prise de parole', description: 'J\'aime animer des sessions, concevoir des présentations et prendre la parole pour partager des idées avec clarté.' },
       ],
     },
@@ -104,8 +112,6 @@ export const translations = {
       placeholderEmail: 'votre@email.com',
       placeholderSubject: 'Votre sujet',
       placeholderMessage: 'Votre message',
-      defaultSubject: 'Contact depuis le portfolio',
-      noMessage: '(Aucun message)',
       sending: 'Envoi...',
       successMessage: 'Message envoyé avec succès.',
       errEmailRequired: 'L\'email est requis.',
@@ -116,7 +122,7 @@ export const translations = {
       errConfig: 'Formulaire non configuré (VITE_FORMSPREE_ID).',
     },
     chat: {
-      welcome: 'Baklioun Essaid, ingénieur logiciel. Comment puis-je vous aider ?',
+      welcome: 'Baklioun Essaid, Ingénieur Tech & IA. Comment puis-je vous aider ?',
       placeholder: 'Posez une question, ou "en savoir plus"...',
       askAnything: 'Posez une question sur mon parcours, mes projets ou mes compétences. Vous pouvez aussi enchaîner : "en savoir plus", "autre chose", etc.',
       send: 'Envoyer',
@@ -142,7 +148,6 @@ export const translations = {
     },
     footer: {
       copyright: '© 2026 Baklioun ESSAID — Tous droits réservés',
-      phone: 'Téléphone',
       email: 'E-mail',
       linkedin: 'LinkedIn',
       github: 'GitHub',
@@ -161,16 +166,16 @@ export const translations = {
       cv: 'Resume',
     },
     hero: {
-      welcome: 'Welcome',
       hello: 'Hello, I\'m',
-      role: 'Web Developer',
+      role: 'Tech & AI Engineer',
       contactMe: 'Contact me',
-      tagline: 'Web developer with a mathematical vision: I design performant and scalable solutions for businesses looking to reduce costs and improve performance.',
+      tagline: 'HETIC student (Bac+5) and full-stack developer, I build web applications and AI solutions that automate repetitive tasks.',
+      availability: 'Looking for a work-study position (2 weeks in the company, 1 week at school)',
     },
     about: {
       title: 'About',
-      summary: 'Who: Software engineer and web developer with a mathematical and analytical vision. What: I model complex problems, develop APIs and scalable systems (Laravel, PHP, databases). For whom: For businesses seeking reliable, performant, and cost-effective solutions, built with rigor and optimization.',
-      highlight: 'Web Developer – Mathematical vision',
+      summary: '5th-year student at HETIC (Digital Transformation Expert, Bac+5) and full-stack developer, I build web applications and AI solutions that automate repetitive tasks. I develop with Laravel, Java Spring Boot and Python. I delivered 2 web platforms as part of a team at FB-Technologies, client projects as a freelancer, and correxia, an AI application for grading exam papers. I am looking for a work-study position (2 weeks in the company, 1 week at school).',
+      highlight: 'Tech & AI Engineer',
     },
     skills: {
       title: 'Skills',
@@ -178,26 +183,29 @@ export const translations = {
       frontend: 'Frontend',
       databases: 'Databases',
       tools: 'Tools',
-      ai: 'AI & LLMs',
+      ai: 'AI & automation',
+      management: 'Project management',
       backendItems: ['Java', 'Spring Boot', 'Python', 'FastAPI', 'Laravel', 'CodeIgniter', 'PHP', 'API REST'],
-      frontendItems: ['JavaScript', 'Vue.js', 'Livewire'],
-      databasesItems: ['MySQL', 'PostgreSQL', 'SQLite'],
+      frontendItems: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue.js', 'Livewire'],
+      databasesItems: ['SQL', 'MySQL', 'PostgreSQL', 'SQLite'],
       toolsItems: ['Git', 'Docker', 'Deployment & maintenance', 'Security & performance'],
-      aiItems: ['LLMs', 'AI tools for design and optimization'],
+      aiItems: ['LLM', 'OpenAI API', 'Prompt engineering', 'OCR', 'n8n', 'Make', 'Zapier', 'Python', 'FastAPI'],
+      managementItems: ['Project management', 'Agile methods', 'Scrum'],
     },
     experience: {
       title: 'Experience',
       entries: [
-        { title: 'Web Developer', company: 'Self-employed', period: '2024 – 2025', location: 'Algeria', points: ['Development of web applications as a freelancer with a Laravel specialization.', 'Back-end projects: design, development, deployment.', 'Secure API development and technical maintenance.'] },
-        { title: 'Back-end Developer', company: 'FB-Technologies', period: '2021 – 2024', location: 'Algeria', points: ['Development and maintenance of web applications for FB clients.', 'Laravel, Livewire, MVC architectures, OOP, REST APIs.', 'Relational database management in an agile environment.'] },
-        { title: 'Web Developer Intern', company: 'CDTA', period: '2019', location: 'Algeria', points: ['Development of dynamic web applications.', 'Interfaces with Laravel, HTML, CSS, Bootstrap4.', 'Multi-user real-time videoconferencing application (WebRTC, Node.js, CodeIgniter, MySQL, Ajax).'] },
-        { title: 'IT Teacher', company: 'Middle School', period: '2019', location: 'Algeria', points: ['Teaching office IT to middle school students.', 'Introduction to Word, Excel, PowerPoint.'] },
+        { title: 'Project Lead & Developer – AI exam grading application', company: 'HETIC project', period: '2026', location: 'France', description: 'I led and developed correxia, an AI application for automatically grading exam papers: I scoped the requirements, chose OCR and the OpenAI API, designed the architecture, then developed and tested the solution through to its launch.', stack: 'TypeScript, React, Next.js, OCR, OpenAI API' },
+        { title: 'Web Developer', company: 'Self-employed', period: '2024 – 2025', location: 'Algeria', description: 'I delivered 2 client projects end to end, including chaimarideaux.com, the website of a curtain installation company, with 3 modules: appointment booking, catalogue and cart, admin dashboard. I handled requirements analysis, specifications, design, development, testing, deployment and client follow-up, then continuously fixed and improved the site.', stack: 'Laravel, Livewire, MySQL, JavaScript' },
+        { title: 'Back-end Developer', company: 'FB-Technologies', period: '2021 – 2024', location: 'Algeria', description: 'For 3 years, working in a team and in sprints, I contributed to the development of 2 web platforms: a delivery platform (orders, real-time ride tracking) and a ride-hailing platform (driver-customer matching, trip management). I designed and optimized databases and built REST APIs and third-party integrations, from development to maintenance.', stack: 'PHP, Laravel, Livewire, MySQL' },
+        { title: 'Web Developer Intern', company: 'CDTA', period: '2019', location: 'Algeria', description: 'I developed web applications (CodeIgniter, Bootstrap 4) and a multi-user real-time videoconferencing application.', stack: 'WebRTC, Node.js, MySQL, Ajax' },
+        { title: 'IT Teacher', company: 'Middle School', period: '2019', location: 'Algeria', description: 'I taught office IT (Word, Excel, PowerPoint) to middle school students.' },
       ],
     },
     projects: {
       title: 'Projects',
       details: 'Details',
-      'correxia': { title: 'Correxia', description: 'Automatic exam paper correction platform for science subjects, with OCR and AI. Python & Next.js.', fullDescription: 'I developed Correxia, an AI-assisted platform for science teachers to automatically correct handwritten exam papers. The system uses OCR to read students\' handwritten answers, then analyzes them against the teacher\'s grading rubric while keeping the teacher in control of final validation. Built with a Python backend and a Next.js frontend, the platform helps educators save significant time on grading while maintaining accuracy and pedagogical oversight. Key features include: upload and processing of handwritten exam sheets via OCR; rubric-based automated analysis for scientific subjects; teacher review workflow with final validation and decision; and a modern, responsive interface for schools and educators. This project demonstrates my ability to combine AI/OCR technologies with full-stack development to solve real educational challenges.' },
+      'correxia': { title: 'Correxia', description: 'AI application for automatically grading exam papers, with OCR and the OpenAI API. HETIC project, 2026. TypeScript, React, Next.js.', fullDescription: 'I developed Correxia, an AI-assisted platform for science teachers to automatically correct handwritten exam papers. The system uses OCR to read students\' handwritten answers, then analyzes them against the teacher\'s grading rubric while keeping the teacher in control of final validation. Built with TypeScript, React and Next.js, using OCR and the OpenAI API, the platform helps educators save significant time on grading while maintaining accuracy and pedagogical oversight. Key features include: upload and processing of handwritten exam sheets via OCR; rubric-based automated analysis for scientific subjects; teacher review workflow with final validation and decision; and a modern, responsive interface for schools and educators. This project demonstrates my ability to combine AI/OCR technologies with full-stack development to solve real educational challenges.' },
       'nft-landing': { title: 'NFT Landing', description: 'Showcase website for exhibiting a digital artwork, with NFT minting. Next.js.', fullDescription: 'I designed and developed NFT Landing, an elegant showcase website built with Next.js to present and exhibit a digital artwork. The site offers an immersive, premium experience with a dark aesthetic and gold accents, guiding visitors through the artwork\'s story and enabling NFT minting. Key features include: a refined landing page with hero section and artistic messaging; navigation for story and contact; multilingual support (FR/EN); and a Mint call-to-action for acquiring the digital artwork. This project demonstrates my ability to create visually striking front-end experiences with Next.js, tailored to the art and NFT space.' },
       'curtain-rdv': { title: 'Curtain & Appointment App', description: 'Online appointment booking and e-commerce for a curtain company. Laravel & Livewire.', fullDescription: 'I worked on the design and development of a full-featured appointment booking and e-commerce web application for a curtain installation company. The platform allows customers to schedule installation appointments online, browse available curtain products, and purchase items directly through the application. The system was built using Laravel and Livewire, enabling a dynamic, reactive user experience with real-time interactions and minimal page reloads. Beyond core booking and sales features, I implemented order management workflows, customer data handling, and admin-side tools to help the business manage appointments, products, and orders efficiently. I also integrated local delivery solutions in Algeria, ensuring that online purchases could be shipped reliably while respecting local logistics constraints and payment workflows. From a business perspective, this solution helped the company automate manual processes, reduce scheduling errors, expand its sales channels, and offer a modern digital experience to its customers. This project demonstrates my ability to analyze real-world business needs, design scalable backend-driven systems, and deliver practical, high-impact solutions using modern web technologies.' },
       'football-club': { title: 'Football Club', description: 'Management platform for a football club: players, training, matches. Laravel, Livewire, PHP.', fullDescription: 'I worked on the development of a comprehensive management platform for a football team, designed to centralize and manage all club-related information. The platform enables staff members to manage players, organize training sessions, schedule matches, and track all essential data related to the club\'s activities in one centralized system. The solution was developed using Laravel, Livewire, and PHP, allowing real-time interactions and a smooth user experience for coaches and administrators without full page reloads. Key features include player profiles, training and attendance management, match scheduling, and administrative tools to ensure accurate and up-to-date information across the club. From an operational standpoint, the platform helps the coaching and management staff reduce manual work, improve organization, and gain better visibility into player development and team performance. This project highlights my ability to analyze domain-specific needs, design structured backend systems, and build practical management tools that support real-world sports operations.' },
@@ -206,8 +214,8 @@ export const translations = {
       title: 'Education',
       current: 'In progress',
       entries: [
-        { title: 'Grande École Program – 5th year', school: 'HETIC', period: '2026 – 2027', location: 'France', detail: 'Web development, software architecture and project management, work-study (2 weeks company / 1 week school).', current: true },
-        { title: 'Grande École Program – 4th year', school: 'HETIC', period: '2025 – 2026', location: 'France', detail: 'Fullstack web development and team projects.' },
+        { title: 'Digital Transformation Expert (Bac+5), 5th year (Master 2)', school: 'HETIC', period: '2026 – 2027', location: 'France', detail: 'Web development, software architecture and project management, work-study (2 weeks company / 1 week school).', current: true },
+        { title: 'Digital Transformation Expert (Bac+5), 4th year (Master 1)', school: 'HETIC', period: '2025 – 2026', location: 'France', detail: 'Fullstack web development and team projects.' },
         { title: 'Master\'s in Software Engineering and Information Processing', school: 'University of Boumerdès', period: '2017 – 2019', location: 'Algeria', detail: 'Software engineering, information systems design and data processing.' },
         { title: 'Bachelor\'s in Information Systems', school: 'University of Boumerdès', period: '2015 – 2017', location: 'Algeria', detail: 'Computer science fundamentals, databases and programming.' },
       ],
@@ -216,7 +224,6 @@ export const translations = {
       title: 'Interests',
       entries: [
         { label: 'Teaching & Math', description: 'I love sharing my knowledge and helping others understand complex concepts.' },
-        { label: 'Creating Hope', description: 'I enjoy motivating and inspiring people to achieve their goals.' },
         { label: 'Animation, presentation & public speaking', description: 'I enjoy facilitating sessions, designing presentations, and public speaking to share ideas clearly.' },
       ],
     },
@@ -230,8 +237,6 @@ export const translations = {
       placeholderEmail: 'your@email.com',
       placeholderSubject: 'Your subject',
       placeholderMessage: 'Your message',
-      defaultSubject: 'Contact from portfolio',
-      noMessage: '(No message)',
       successMessage: 'Message sent successfully.',
       errEmailRequired: 'Email is required.',
       errEmailInvalid: 'Invalid email.',
@@ -241,7 +246,7 @@ export const translations = {
       errConfig: 'Form not configured (VITE_FORMSPREE_ID).',
     },
     chat: {
-      welcome: 'Baklioun Essaid, software engineer. How can I help you?',
+      welcome: 'Baklioun Essaid, Tech & AI Engineer. How can I help you?',
       placeholder: 'Ask a question, or "tell me more"...',
       askAnything: 'Ask about my experience, projects, or skills. You can also follow up: "tell me more", "what else", "that project", etc.',
       send: 'Send',
@@ -267,7 +272,6 @@ export const translations = {
     },
     footer: {
       copyright: '© 2026 Baklioun ESSAID. All rights reserved.',
-      phone: 'Phone',
       email: 'Email',
       linkedin: 'LinkedIn',
       github: 'GitHub',
