@@ -28,8 +28,6 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,webp,svg,woff2}'],
         navigateFallback: '/index.html',
-        // Le CV (PDF) doit être servi tel quel, pas remplacé par l'app par le service worker
-        navigateFallbackDenylist: [/^\/cv\//],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,

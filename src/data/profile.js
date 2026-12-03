@@ -18,7 +18,7 @@ export default {
     location: 'Paris',
     linkedin: 'https://www.linkedin.com/in/baklioun-essaid',
     github: 'https://github.com/bakliounsaid',
-    cv: '/cv/CV_Essaid_Baklioun_Ingenieur_Tech_IA.pdf',
+    cv: 'https://drive.google.com/file/d/1YQvKZMgiBV7ogVRd9x3FKiGZ3ugMy5Gn/view?usp=drive_link',
   },
   skills: {
     backend: ['Java', 'Spring Boot', 'Python', 'FastAPI', 'Laravel', 'CodeIgniter', 'PHP', 'API REST'],
