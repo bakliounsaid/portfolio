@@ -1,7 +1,7 @@
 /**
  * Hero : grille fine en fond, nom en dégradé, rôle, tagline en Typewriter, bandeau de disponibilité (alternance),
  * photo avec anneau en dégradé et halo, CTA (Contact + CV) + LinkedIn / GitHub,
- * bandeau défilant des technologies (profile.skills).
+ * bandeau défilant des technologies (compétences de translations.js).
  */
 
 import { useLanguage } from '../context/LanguageContext'
@@ -10,14 +10,13 @@ import Typewriter from '../components/Typewriter'
 import Reveal from '../components/Reveal'
 import Icon from '../components/Icon'
 import { AVATAR } from '../constants'
+import { allSkills } from '../data/translations'
 
-// Technologies du bandeau : libellés courts uniquement (les intitulés longs restent dans Compétences)
-// (dédoublonnées : Python et FastAPI figurent dans Backend et dans IA et automatisation)
-const TECHS = [...new Set(Object.values(profile.skills || {}).flat())].filter((s) => s.length <= 14)
 
 export default function Hero() {
   const { t } = useLanguage()
-  const tagline = t.hero?.tagline || profile.hero.tagline || ''
+  // Technologies du bandeau : libellés courts uniquement (les intitulés longs restent dans Compétences)
+  const techs = allSkills(t.skills).filter((s) => s.length <= 14)
 
   return (
     <section id="hero" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-28 sm:pt-32 lg:pt-36">
@@ -44,18 +43,18 @@ export default function Hero() {
 
           <Reveal delay={80}>
             <h1 className="mt-5 font-display text-[2.75rem] font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-              <span className="text-gradient">{profile.hero.name}</span>
+              <span className="text-gradient">{profile.name}</span>
             </h1>
           </Reveal>
 
           <Reveal delay={160}>
             <p className="mt-5 flex items-center gap-3 font-display text-xl font-medium text-fg sm:text-2xl">
-              {t.hero?.role || profile.hero.role}
+              {t.hero.role}
             </p>
           </Reveal>
 
           <Reveal delay={240}>
-            <Typewriter text={tagline} speed={35} className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg" />
+            <Typewriter text={t.hero.tagline} speed={35} className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg" />
           </Reveal>
 
           {t.hero?.availability && (
@@ -96,7 +95,7 @@ export default function Hero() {
             <div className="relative aspect-square rounded-full bg-brand p-[3px] shadow-[0_30px_80px_-30px_rgb(var(--g2)/0.8)]">
               <img
                 src={AVATAR}
-                alt={profile.hero.name}
+                alt={profile.name}
                 width="352"
                 height="352"
                 className="h-full w-full rounded-full border-4 border-bg bg-surface object-cover"
@@ -122,7 +121,7 @@ export default function Hero() {
                 aria-label={copy === 0 ? t.skills?.title : undefined}
                 aria-hidden={copy === 1 || undefined}
               >
-                {TECHS.map((tech) => (
+                {techs.map((tech) => (
                   <li key={tech} className="flex items-center gap-10 whitespace-nowrap font-mono text-sm text-subtle">
                     <span>{tech}</span>
                     <span className="h-1 w-1 rounded-full bg-brand" aria-hidden />

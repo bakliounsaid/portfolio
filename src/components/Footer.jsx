@@ -9,7 +9,7 @@ import Icon from './Icon'
 export default function Footer() {
   const { t, lang } = useLanguage()
   const f = t.footer || {}
-  const c = profile.contact || {}
+  const c = profile.contact
   const toTop = lang === 'fr' ? 'Retour en haut' : 'Back to top'
 
   const links = [

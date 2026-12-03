@@ -29,8 +29,8 @@ export default function Projects() {
               <Card as={Link} to={`/project/${p.id}`} className="group flex h-full flex-col p-2">
                 <div className="relative overflow-hidden rounded-[0.9rem] border border-line bg-bg">
                   <img
-                    src={assetUrl(p.image)}
-                    alt={pt?.title || p.title}
+                    src={assetUrl(p.images[0])}
+                    alt={pt.title}
                     loading="lazy"
                     // Captures d'écran (paysage) cadrées en haut, photos (portrait) sur leur sujet
                     onLoad={(e) => {
@@ -46,13 +46,13 @@ export default function Projects() {
 
                 <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="font-display text-xl font-semibold tracking-tight text-fg sm:text-2xl">{pt?.title || p.title}</h3>
+                    <h3 className="font-display text-xl font-semibold tracking-tight text-fg sm:text-2xl">{pt.title}</h3>
                     <span className="mt-1.5 font-mono text-xs text-subtle" aria-hidden>
                       {String(i + 1).padStart(2, '0')}
                     </span>
                   </div>
                   <p className={`mt-2 text-sm leading-relaxed text-muted ${wide ? 'line-clamp-3 md:max-w-2xl' : 'line-clamp-2'}`}>
-                    {pt?.description || p.description}
+                    {pt.description}
                   </p>
 
                   <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-5">

@@ -7,11 +7,10 @@ import Section from '../components/Section'
 import Timeline from '../components/Timeline'
 import Icon from '../components/Icon'
 import { useLanguage } from '../context/LanguageContext'
-import profile from '../data/profile'
 
 export default function Experience() {
   const { t, lang } = useLanguage()
-  const entries = t.experience?.entries || profile.experience
+  const entries = t.experience.entries
 
   return (
     <Section id="experience" index="05" title={t.experience?.title || 'Expérience'}>

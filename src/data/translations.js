@@ -2,6 +2,12 @@
  * Traductions FR / EN pour le portfolio.
  */
 
+// Catégories de compétences, dans l'ordre d'affichage (libellé : skills[key], liste : skills[key + 'Items'])
+export const SKILL_KEYS = ['backend', 'frontend', 'databases', 'tools', 'ai', 'management']
+
+// Toutes les compétences d'une langue, sans doublon (Python et FastAPI figurent dans deux catégories)
+export const allSkills = (sk = {}) => [...new Set(SKILL_KEYS.flatMap((k) => sk[k + 'Items'] || []))]
+
 export const translations = {
   fr: {
     nav: {
@@ -16,7 +22,6 @@ export const translations = {
       cv: 'CV',
     },
     hero: {
-      welcome: 'Bienvenue',
       hello: 'Bonjour, je suis',
       role: 'Ingénieur Tech & IA',
       contactMe: 'Contactez-moi',
@@ -107,8 +112,6 @@ export const translations = {
       placeholderEmail: 'votre@email.com',
       placeholderSubject: 'Votre sujet',
       placeholderMessage: 'Votre message',
-      defaultSubject: 'Contact depuis le portfolio',
-      noMessage: '(Aucun message)',
       sending: 'Envoi...',
       successMessage: 'Message envoyé avec succès.',
       errEmailRequired: 'L\'email est requis.',
@@ -163,7 +166,6 @@ export const translations = {
       cv: 'Resume',
     },
     hero: {
-      welcome: 'Welcome',
       hello: 'Hello, I\'m',
       role: 'Tech & AI Engineer',
       contactMe: 'Contact me',
@@ -235,8 +237,6 @@ export const translations = {
       placeholderEmail: 'your@email.com',
       placeholderSubject: 'Your subject',
       placeholderMessage: 'Your message',
-      defaultSubject: 'Contact from portfolio',
-      noMessage: '(No message)',
       successMessage: 'Message sent successfully.',
       errEmailRequired: 'Email is required.',
       errEmailInvalid: 'Invalid email.',

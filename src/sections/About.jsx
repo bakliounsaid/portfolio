@@ -1,5 +1,5 @@
 /**
- * À propos – résumé en grand format (t.about.summary), libellé mis en avant (t.about.highlight),
+ * À propos – résumé en grand format (t.about.summary), libellé au-dessus (t.about.highlight),
  * carte latérale : localisation, e-mail, langues.
  */
 
@@ -12,17 +12,13 @@ import profile from '../data/profile'
 
 export default function About() {
   const { t, lang } = useLanguage()
-  const a = profile.about || {}
-  const summary = t.about?.summary || a.summary || profile.hero.tagline
-  const highlight = t.about?.highlight || 'Backend Web Developer'
-  const highlights = a.highlights || []
-  const parts = summary.split(highlight)
-  const contact = profile.contact || {}
+  const { summary, highlight } = t.about
+  const contact = profile.contact
 
   const facts = [
     { icon: 'mapPin', label: lang === 'fr' ? 'Localisation' : 'Location', value: contact.location },
     { icon: 'mail', label: t.footer?.email || 'E-mail', value: contact.email, href: `mailto:${contact.email}` },
-    { icon: 'globe', label: lang === 'fr' ? 'Langues' : 'Languages', value: t.chat?.languages || (profile.languages || []).join(', ') },
+    { icon: 'globe', label: lang === 'fr' ? 'Langues' : 'Languages', value: t.chat.languages },
   ]
 
   return (
@@ -31,23 +27,8 @@ export default function About() {
         <Reveal className="lg:col-span-8">
           <p className="eyebrow mb-6 !text-accent">{highlight}</p>
           <p className="font-display text-xl font-medium leading-relaxed tracking-tight text-fg sm:text-2xl md:text-[1.7rem] md:leading-[1.5]">
-            {parts.map((part, i) => (
-              <span key={i}>
-                {part}
-                {i < parts.length - 1 && <span className="text-gradient">{highlight}</span>}
-              </span>
-            ))}
+            {summary}
           </p>
-          {highlights.length > 0 && (
-            <ul className="mt-6 space-y-2 text-muted">
-              {highlights.map((h, i) => (
-                <li key={i} className="flex gap-3">
-                  <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-brand" aria-hidden />
-                  {h}
-                </li>
-              ))}
-            </ul>
-          )}
         </Reveal>
 
         <Reveal delay={120} className="lg:col-span-4">

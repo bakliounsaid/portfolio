@@ -7,11 +7,10 @@ import Section from '../components/Section'
 import Timeline from '../components/Timeline'
 import Icon from '../components/Icon'
 import { useLanguage } from '../context/LanguageContext'
-import profile from '../data/profile'
 
 export default function Education() {
   const { t } = useLanguage()
-  const entries = t.education?.entries || profile.education
+  const entries = t.education.entries
 
   return (
     <Section id="education" index="04" title={t.education?.title || 'Formation'}>
