@@ -117,7 +117,6 @@ export default function Contact({ data }) {
 
   const channels = [
     { icon: 'mail', label: f.email || 'E-mail', value: c.email, href: `mailto:${c.email}` },
-    { icon: 'phone', label: f.phone || 'Téléphone', value: c.phone, href: `tel:${c.phone}` },
     { icon: 'linkedin', label: f.linkedin || 'LinkedIn', value: strip(c.linkedin), href: c.linkedin, external: true },
     { icon: 'github', label: f.github || 'GitHub', value: strip(c.github), href: c.github, external: true },
   ]

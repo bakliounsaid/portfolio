@@ -55,7 +55,8 @@ export default function ChatWidget() {
     ...(sk.databasesItems || profile.skills?.databases || []),
     ...(sk.toolsItems || profile.skills?.tools || []),
     ...(sk.aiItems || profile.skills?.ai || []),
-  ]
+    ...(sk.managementItems || profile.skills?.management || []),
+  ].filter((s, i, arr) => arr.indexOf(s) === i)
   const projectText = (p, full = false) => {
     const pt = t.projects?.[p.id] || {}
     const desc = full ? (pt.fullDescription || p.fullDescription || pt.description || p.description) : (pt.description || p.description)
@@ -86,8 +87,7 @@ export default function ChatWidget() {
       if (isProjectsTopic) return { reply: c.whichProject || '', topic: 'projects' }
       if (topic === 'experience') {
         const e = experience[0]
-        const extra = (e?.points || [])[1] || (e?.points || [])[0] || ''
-        const more = e ? `${e.title} @ ${e.company} — ${extra}` : ''
+        const more = e ? `${e.title} @ ${e.company} — ${e.description || ''}` : ''
         return { reply: more + (more ? '. ' : '') + (c.alsoAsk || ''), topic: 'experience' }
       }
       if (topic === 'skills') return { reply: allSkills.join(', '), topic: 'skills' }
@@ -103,7 +103,7 @@ export default function ChatWidget() {
 
     // Expérience
     if (/\b(exp|experiences?|xp|travail|work|jobs?|emplois?|fb|fb-technologies|autoentrepreneur|freelance|cdta|college|parcours|background|career|carriere)\b/.test(lower)) {
-      const txt = experience.map((e) => `${e.title} @ ${e.company} (${e.period}) — ${(e.points || [])[0] || ''}`).join(' | ')
+      const txt = experience.map((e) => `${e.title} @ ${e.company} (${e.period})`).join(' | ')
       return { reply: txt, topic: 'experience' }
     }
 
@@ -112,12 +112,11 @@ export default function ChatWidget() {
       return { reply: education.map((e) => `${e.title} – ${e.school} (${e.period})`).join('. '), topic: 'education' }
 
     // Contact (cas précis d'abord)
-    if (/\b(tel|phone|telephone|numero|number)\b/.test(lower)) return { reply: profile.contact.phone, topic: 'contact' }
     if (/\b(linkedin|linked)\b/.test(lower)) return { reply: profile.contact.linkedin, topic: 'contact' }
     if (/\b(github|git\s*hub)\b/.test(lower)) return { reply: profile.contact.github, topic: 'contact' }
     if (/\b(cv|resume|curriculum)\b/.test(lower)) return { reply: profile.contact.cv, topic: 'contact' }
     if (/\b(contacts?|contacter|joindre|reach|e-?mails?|mail|courriel|ecrire)\b/.test(lower))
-      return { reply: `${profile.contact.email} | ${profile.contact.phone}`, topic: 'contact' }
+      return { reply: `${profile.contact.email} | ${profile.contact.linkedin}`, topic: 'contact' }
 
     // Langues
     if (/\b(langues?|languages?|parles?|speak)\b/.test(lower))

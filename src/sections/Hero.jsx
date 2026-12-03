@@ -1,5 +1,5 @@
 /**
- * Hero : grille fine en fond, nom en dégradé, rôle, tagline en Typewriter,
+ * Hero : grille fine en fond, nom en dégradé, rôle, tagline en Typewriter, bandeau de disponibilité (alternance),
  * photo avec anneau en dégradé et halo, CTA (Contact + CV) + LinkedIn / GitHub,
  * bandeau défilant des technologies (profile.skills).
  */
@@ -12,9 +12,8 @@ import Icon from '../components/Icon'
 import { AVATAR } from '../constants'
 
 // Technologies du bandeau : libellés courts uniquement (les intitulés longs restent dans Compétences)
-const TECHS = Object.values(profile.skills || {})
-  .flat()
-  .filter((s) => s.length <= 14)
+// (dédoublonnées : Python et FastAPI figurent dans Backend et dans IA et automatisation)
+const TECHS = [...new Set(Object.values(profile.skills || {}).flat())].filter((s) => s.length <= 14)
 
 export default function Hero() {
   const { t } = useLanguage()
@@ -58,6 +57,15 @@ export default function Hero() {
           <Reveal delay={240}>
             <Typewriter text={tagline} speed={35} className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg" />
           </Reveal>
+
+          {t.hero?.availability && (
+            <Reveal delay={280}>
+              <p className="mt-5 inline-flex max-w-xl items-start gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 font-mono text-xs leading-relaxed text-emerald-700 dark:text-emerald-300">
+                <span className="mt-[0.4rem] h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />
+                {t.hero.availability}
+              </p>
+            </Reveal>
+          )}
 
           <Reveal delay={320} className="mt-9 flex flex-wrap items-center gap-3">
             <a href="#contact" className="btn-primary h-12 px-6">

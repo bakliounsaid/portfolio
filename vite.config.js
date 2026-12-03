@@ -9,9 +9,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['images/avatar.png', 'images/icon-192.png', 'images/icon-512.png'],
       manifest: {
-        name: 'Baklioun ESSAID – Développeur Web',
+        name: 'Baklioun ESSAID – Ingénieur Tech & IA',
         short_name: 'Baklioun ESSAID',
-        description: 'Portfolio – Développeur Web avec vision mathématique',
+        description: 'Portfolio – Ingénieur Tech & IA, en recherche d\'alternance ou stage alterné',
         theme_color: '#06080e',
         background_color: '#06080e',
         display: 'standalone',
@@ -28,6 +28,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,webp,svg,woff2}'],
         navigateFallback: '/index.html',
+        // Le CV (PDF) doit être servi tel quel, pas remplacé par l'app par le service worker
+        navigateFallbackDenylist: [/^\/cv\//],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,

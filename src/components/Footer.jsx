@@ -1,5 +1,5 @@
 /**
- * Footer : monogramme + copyright, liens de contact (Téléphone, E-mail, LinkedIn, GitHub), bouton « retour en haut ».
+ * Footer : monogramme + copyright, liens de contact (E-mail, LinkedIn, GitHub), bouton « retour en haut ».
  */
 
 import { useLanguage } from '../context/LanguageContext'
@@ -13,7 +13,6 @@ export default function Footer() {
   const toTop = lang === 'fr' ? 'Retour en haut' : 'Back to top'
 
   const links = [
-    { icon: 'phone', label: f.phone, href: `tel:${c.phone}` },
     { icon: 'mail', label: f.email, href: `mailto:${c.email}` },
     { icon: 'linkedin', label: f.linkedin, href: c.linkedin, external: true },
     { icon: 'github', label: f.github, href: c.github, external: true },

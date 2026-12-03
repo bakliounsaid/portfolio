@@ -1,5 +1,5 @@
 /**
- * Centres d'intérêt – Enseignement & Math, Créer de l'espoir, Animation / présentation / prise de parole.
+ * Centres d'intérêt – Enseignement & Math, Animation / présentation / prise de parole.
  */
 
 import Section from '../components/Section'
@@ -10,7 +10,7 @@ import { useLanguage } from '../context/LanguageContext'
 import profile from '../data/profile'
 
 // Icône par position (même ordre dans les deux langues)
-const ICONS = ['sigma', 'heart', 'presentation']
+const ICONS = ['sigma', 'presentation']
 
 export default function Interests() {
   const { t } = useLanguage()

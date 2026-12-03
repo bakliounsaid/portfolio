@@ -5,8 +5,8 @@
  * @param {number} [speed=100] - Délai en ms entre chaque lettre.
  * @param {string} [className] - Classes du conteneur.
  *
- * Accessibilité : le texte complet est lu par les lecteurs d'écran (sr-only), la version animée est aria-hidden.
- * Mise en page : une copie invisible du texte réserve la place finale (aucun décalage pendant la frappe).
+ * Le texte n'est présent qu'une seule fois dans le DOM (lecteurs d'écran, copier-coller, robots).
+ * Mise en page : la partie pas encore tapée est rendue transparente et réserve la place finale (aucun décalage).
  * prefers-reduced-motion : le texte s'affiche directement.
  */
 
@@ -34,16 +34,17 @@ export default function Typewriter({ text = '', speed = 100, className = '' }) {
     return () => clearInterval(id)
   }, [text, speed])
 
+  // Le texte n'existe qu'une fois dans le DOM : partie déjà tapée + reste transparent (réserve la place finale).
+  const typed = text.slice(0, display.length)
+  const rest = text.slice(display.length)
+
   return (
-    <span className={`relative block ${className}`}>
-      <span className="sr-only">{text}</span>
-      <span className="invisible" aria-hidden>
-        {text}
+    <span className={`block ${className}`}>
+      {typed}
+      <span className="relative inline-block w-0" aria-hidden>
+        <span className="cursor-blink absolute left-0.5 top-[0.2em] h-[1.1em] w-[2px] bg-accent" />
       </span>
-      <span className="absolute inset-0" aria-hidden>
-        {display}
-        <span className="cursor-blink ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.2em] bg-accent" />
-      </span>
+      {rest && <span className="opacity-0">{rest}</span>}
     </span>
   )
 }
